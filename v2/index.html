@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrueFalse — Global Digital Partner</title>
+    <meta name="description" content="Agence digitale d'élite. Nous fusionnons rigueur technique et excellence créative.">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='0' fill='%23050505'/%3E%3Ctext x='50' y='65' font-family='Arial' font-size='40' font-weight='bold' text-anchor='middle' fill='%23fff'%3ETF%3C/text%3E%3C/svg%3E">
+    
+    <!-- Fonts - PREMIUM SELECTION -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- On garde Space Grotesk pour le corps, mais on l'utilise de manière plus rigoureuse -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Clash Display pour les titres (Impact) -->
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
+    <!-- On retire JetBrains Mono des titres principaux pour éviter l'effet "console" -->
+
+    <link rel="stylesheet" href="styles.css?v=20251226-FIX-GATEWAY">
+    <link rel="stylesheet" href="styles-sections.css?v=20251226-FIX-GATEWAY">
+    <link rel="stylesheet" href="styles-design.css?v=20251226-FIX-GATEWAY">
+</head>
+<body class="is-v2 premium-mode">
+    
+    <!-- Custom Cursor (PC only) -->
+    <div class="custom-cursor" id="cursor"></div>
+    
+    <!-- Loading Screen V2 -->
+    <div class="loader-v2" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <span class="logo-t">T</span>
+                <span class="logo-f">F</span>
+            </div>
+            <div class="loader-line">
+                <div class="loader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grain Overlay for texture (removes digital flatness) -->
+    <div class="noise-overlay"></div>
+
+    <!-- Smooth Navigation (Top) -->
+    <nav class="nav-premium">
+        <div class="nav-brand">
+            <a href="#" class="brand-link" title="Retour en haut" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+                <span class="brand-name">TrueFalse</span>
+            </a>
+    </div>
+        <div class="nav-center">
+            <a href="#manifesto">Manifeste</a>
+            <a href="#solutions">Solutions</a>
+            <a href="#products">Produits</a>
+            <a href="#impact">Impact</a>
+    </div>
+        <div class="nav-right">
+            <a href="contact.html" class="cta-button">
+                <span>Démarrer un projet</span>
+            </a>
+        </div>
+        <button class="mobile-toggle" id="menuToggle" aria-label="Menu">Menu</button>
+    </nav>
+    
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenu">
+        <button class="mobile-menu-close" id="menuClose">✕</button>
+        <div class="mobile-menu-content">
+            <a href="#manifesto" class="menu-link">Manifeste</a>
+            <a href="#solutions" class="menu-link">Solutions</a>
+            <a href="#products" class="menu-link">Produits</a>
+            <a href="contact.html" class="menu-link">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section: The Statement -->
+    <header class="hero-premium">
+        <div class="hero-video-bg">
+            <!-- Abstract background instead of orbs -->
+            <div class="abstract-gradient"></div>
+        </div>
+        
+        <div class="container hero-container">
+            <div class="hero-main-text">
+                <h1 class="reveal-text">
+                    <span class="line">Logic</span>
+                    <span class="line indent">Meets</span>
+                    <span class="line">Magic.</span>
+                </h1>
+            </div>
+            
+            <div class="hero-sub">
+                <div class="hero-tagline">
+                    <div class="tagline-decorator">
+                        <span class="decorator-line"></span>
+                        <span class="decorator-dot"></span>
+                </div>
+                    <div class="tagline-content">
+                        <span class="tagline-label">Notre Vision</span>
+                        <p>
+                            Nous concevons des expériences digitales sur mesure.
+                            Du logiciel critique au design audacieux, chaque projet
+                            est une équation parfaite entre précision et vision.
+                        </p>
+                </div>
+                </div>
+                <div class="scroll-hint">
+                    <span>Scrollez pour découvrir</span>
+                    <div class="line"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SCROLL LOCK #1: The Manifesto / Duality Reveal -->
+    <!-- L'utilisateur scrolle, l'écran se fige. "TRUE" part à gauche, "FALSE" à droite. Le texte apparaît. -->
+    <section class="scroll-lock-section" id="manifesto-lock">
+        <div class="sticky-wrapper">
+            <div class="split-screen">
+                <div class="side left-side">
+                    <span class="giant-text">TRUE</span>
+                </div>
+                <div class="center-content">
+                    <div class="manifesto-text">
+                        <p class="m-line">Dans un monde de chaos,</p>
+                        <p class="m-line">nous apportons la structure.</p>
+                        <p class="m-line">Dans un monde de bruit,</p>
+                        <p class="m-line text-white">nous créons le signal.</p>
+                </div>
+                </div>
+                <div class="side right-side">
+                    <span class="giant-text outlined">FALSE</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Duality Section: Urgence + Long Terme -->
+    <section class="duality-section">
+        <div class="container">
+            <div class="duality-grid">
+                
+                <!-- Mode Urgence -->
+                <div class="duality-card urgence">
+                    <div class="duality-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                    </div>
+                    <div class="duality-content">
+                        <span class="duality-label">Réactivité</span>
+                        <h3>Mode Urgence</h3>
+                        <p>Système critique en panne ? Deadline impossible ? Notre équipe d'intervention se mobilise en moins de 24h.</p>
+                        <div class="duality-stat">
+                            <span class="stat-value">&lt;24h</span>
+                            <span class="stat-desc">Temps de réponse</span>
+                        </div>
+                    </div>
+                        </div>
+
+                <!-- Projets Long Terme -->
+                <div class="duality-card longterme">
+                    <div class="duality-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+                    <div class="duality-content">
+                        <span class="duality-label">Partenariat</span>
+                        <h3>Vision Long Terme</h3>
+                        <p>De l'idée au déploiement, puis la maintenance. Un partenaire unique qui vous accompagne sur la durée.</p>
+                        <div class="duality-stat">
+                            <span class="stat-value">∞</span>
+                            <span class="stat-desc">Engagement continu</span>
+                    </div>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+    </section>
+
+    <!-- SCROLL LOCK #2: Horizontal Solutions Gallery -->
+    <!-- Les services défilent horizontalement -->
+    <section class="scroll-lock-section horizontal-section" id="solutions">
+        <!-- Titre mobile (visible uniquement sur mobile) -->
+        <div class="solutions-mobile-header">
+            <h2>Nos Solutions</h2>
+            <p>Une expertise 360° pour des défis complexes.</p>
+        </div>
+        <div class="sticky-wrapper-horizontal">
+            <div class="horizontal-track">
+                
+                <!-- Intro Card -->
+                <div class="h-card intro-card">
+                    <h2>Nos<br>Solutions</h2>
+                    <p>Une expertise 360° pour<br>des défis complexes.</p>
+                    <span class="arrow-indicator">→</span>
+            </div>
+            
+                <!-- Service 1: Développement -->
+                <article class="h-card service-card">
+                    <div class="card-num">01</div>
+                    <h3>Développement Sur Mesure</h3>
+                    <p>Logiciels, applications web, APIs. Architecture robuste, code propre, performances optimales.</p>
+                    <ul class="tags">
+                        <li>Web & Mobile</li>
+                        <li>Systèmes</li>
+                        <li>APIs</li>
+                        <li>Maintenance</li>
+                        </ul>
+                </article>
+
+                <!-- Service 2: Web Design -->
+                <article class="h-card service-card">
+                    <div class="card-num">02</div>
+                    <h3>Web Design</h3>
+                    <p>Interfaces pixel-perfect. Expériences utilisateur mémorables. Design responsive et accessible.</p>
+                    <ul class="tags">
+                        <li>UX/UI</li>
+                        <li>Design Systems</li>
+                        <li>Prototypage</li>
+                        <li>E-commerce</li>
+                        </ul>
+                </article>
+
+                <!-- Service 3: Identité de Marque -->
+                <article class="h-card service-card">
+                    <div class="card-num">03</div>
+                    <h3>Identité de Marque</h3>
+                    <p>Logo, typographie, palette de couleurs. Des identités visuelles qui marquent les esprits.</p>
+                    <ul class="tags">
+                        <li>Logo</li>
+                        <li>Charte graphique</li>
+                        <li>Guidelines</li>
+                        <li>Multimédia</li>
+                        </ul>
+                </article>
+
+                <!-- Service 4: Conseil & Stratégie -->
+                <article class="h-card service-card">
+                    <div class="card-num">04</div>
+                    <h3>Conseil & Stratégie</h3>
+                    <p>Audit, transformation digitale, accompagnement. Les solutions qui font la différence.</p>
+                    <ul class="tags">
+                        <li>Audit</li>
+                        <li>Stratégie</li>
+                        <li>Conduite du changement</li>
+                        <li>Formation</li>
+                        </ul>
+                </article>
+
+                <!-- Service 5: Et bien plus -->
+                <article class="h-card service-card dark">
+                    <div class="card-content-center">
+                        <h3>Et bien plus.</h3>
+                        <p>Chaque projet est unique. Parlons de vos besoins.</p>
+                        <a href="contact.html" class="circle-link">Nous contacter</a>
+                    </div>
+                </article>
+
+            </div>
+            <!-- Progress Bar -->
+            <div class="horizontal-progress">
+                <div class="bar"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Showcase - STACKED CARDS ANIMATION -->
+    <section class="products-stack-section" id="products">
+        <div class="products-stack-wrapper">
+            
+            <!-- Left Side: Title -->
+            <div class="products-title-side">
+                <h2 class="products-title">Nos<br>Produits<br><span class="outline-text">Internes</span></h2>
+                <p class="products-subtitle">Scrollez pour découvrir</p>
+                <div class="scroll-indicator">
+                    <div class="scroll-line"></div>
+                </div>
+            </div>
+
+            <!-- Right Side: Cards with Indicator -->
+            <div class="products-cards-container">
+                <!-- Card Counter -->
+                <div class="card-counter">
+                    <span class="current">01</span>
+                    <span class="divider">/</span>
+                    <span class="total">03</span>
+                </div>
+                
+                <div class="products-cards-stack">
+
+                <!-- OVERSEER -->
+                <article class="product-card" data-product="overseer">
+                    <div class="product-visual-zone">
+                        <div class="visual-overseer">
+                            <div class="radar-ring ring-1"></div>
+                            <div class="radar-ring ring-2"></div>
+                            <div class="radar-ring ring-3"></div>
+                            <div class="radar-dot"></div>
+                            <div class="radar-sweep"></div>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-header">
+                            <h3>Overseer</h3>
+                            <span class="product-tagline">"Prédire. Mesurer. Décider."</span>
+                        </div>
+                        <p class="product-short">Intelligence prédictive pour équipes DevOps. Anticipez les problèmes avant qu'ils n'arrivent.</p>
+                        <button class="expand-btn" aria-expanded="false">
+                            <span>En savoir plus</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 9l6 6 6-6"/>
+                            </svg>
+                        </button>
+                        <div class="product-details">
+                            <p>Overseer connecte vos outils de gestion (Jira, GitHub, Linear, Slack) et utilise l'IA pour prédire les délais, analyser le sentiment client et identifier les obstacles avant qu'ils ne deviennent des problèmes. Dashboard en temps réel, alertes intelligentes, rapports automatisés.</p>
+                            <ul class="feature-list">
+                                <li>Prédiction de délais par IA</li>
+                                <li>Analyse de sentiment</li>
+                                <li>Détection d'anomalies</li>
+                                <li>Intégrations multiples</li>
+                            </ul>
+                            <a href="contact.html" class="product-cta">Demander une démo</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PANOPTIQUE -->
+                <article class="product-card" data-product="panoptique">
+                    <div class="product-visual-zone">
+                        <div class="visual-panoptique">
+                            <div class="eye-outer"></div>
+                            <div class="eye-inner"></div>
+                                <div class="eye-pupil"></div>
+                            <div class="scan-line"></div>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-header">
+                            <h3>Panoptique</h3>
+                            <span class="product-tagline">"Transparence corporate. Éthique inversée."</span>
+                        </div>
+                        <p class="product-short">Surveillance éthique des entreprises. Ce ne sont plus les employés qui sont surveillés, mais les corporations.</p>
+                        <button class="expand-btn" aria-expanded="false">
+                            <span>En savoir plus</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 9l6 6 6-6"/>
+                            </svg>
+                        </button>
+                        <div class="product-details">
+                            <p>Une flotte d'agents IA collecte et analyse en continu les données publiques sur les pratiques RH, les montages fiscaux et l'impact environnemental des entreprises. Un outil indispensable pour investisseurs, journalistes et citoyens exigeants.</p>
+                            <ul class="feature-list">
+                                <li>Analyse ESG automatisée</li>
+                                <li>Scoring éthique en temps réel</li>
+                                <li>Alertes controverses</li>
+                                <li>Rapports détaillés</li>
+                            </ul>
+                            <a href="contact.html" class="product-cta">Demander une démo</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TRACK -->
+                <article class="product-card" data-product="track">
+                    <div class="product-visual-zone">
+                        <div class="visual-track">
+                            <div class="price-tag tag-1">
+                                <span class="old-price">299€</span>
+                                <span class="new-price">199€</span>
+                            </div>
+                            <div class="price-tag tag-2">
+                                <span class="stock">En stock</span>
+                            </div>
+                            <div class="price-tag tag-3">
+                                <span class="alert">-33%</span>
+                            </div>
+                            <div class="tracking-pulse"></div>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-header">
+                            <h3>Track</h3>
+                            <span class="product-tagline">"Chaque article. Chaque boutique. Chaque instant."</span>
+                        </div>
+                        <p class="product-short">Surveillance des prix et stocks en temps réel. Ne ratez plus jamais une opportunité.</p>
+                        <button class="expand-btn" aria-expanded="false">
+                            <span>En savoir plus</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 9l6 6 6-6"/>
+                            </svg>
+                        </button>
+                        <div class="product-details">
+                            <p>Track scanne en continu des centaines de boutiques en ligne pour détecter les variations de prix et de stock. Que vous soyez revendeur, marque surveillant votre réseau de distribution, ou passionné traquant un produit rare, Track vous envoie des alertes instantanées.</p>
+                            <ul class="feature-list">
+                                <li>Monitoring 24/7</li>
+                                <li>Alertes instantanées</li>
+                                <li>Historique des prix</li>
+                                <li>Multi-boutiques</li>
+                            </ul>
+                            <a href="contact.html" class="product-cta">Demander une démo</a>
+                        </div>
+                    </div>
+                </article>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCROLL LOCK #3: The Gateway (Refined) -->
+    <section class="design-gateway-section" id="impact">
+        <div class="gateway-wrapper-premium">
+            <div class="gateway-sticky">
+                <div class="gateway-container">
+                    <span class="gateway-letter">D</span>
+                    <span class="gateway-letter">E</span>
+                    <span class="gateway-letter">S</span>
+                    <span class="gateway-letter">I</span>
+                    <span class="gateway-letter">G</span>
+                    <span class="gateway-letter">N</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Design Marquee - Entre Gateway et Content -->
+    <section class="design-marquee-section">
+        <div class="design-marquee">
+            <div class="marquee-track">
+                <div class="marquee-content">
+                    <span class="marquee-item">Branding</span>
+                    <span class="marquee-sep">◆</span>
+                    <span class="marquee-item">Logo Design</span>
+                    <span class="marquee-sep">◆</span>
+                    <span class="marquee-item">Identité Visuelle</span>
+                    <span class="marquee-sep">◆</span>
+                    <span class="marquee-item">Charte Graphique</span>
+                    <span class="marquee-sep">◆</span>
+                    <span class="marquee-item">UX/UI Design</span>
+                    <span class="marquee-sep">◆</span>
+                    <span class="marquee-item">Motion Design</span>
+                    <span class="marquee-sep">◆</span>
+                    <span class="marquee-item">Illustration</span>
+                    <span class="marquee-sep">◆</span>
+                    <span class="marquee-item">Typographie</span>
+                    <span class="marquee-sep">◆</span>
+                    <span class="marquee-item">Print Design</span>
+                    <span class="marquee-sep">◆</span>
+                    <span class="marquee-item">Direction Artistique</span>
+                    <span class="marquee-sep">◆</span>
+                    <span class="marquee-item">Branding</span>
+                    <span class="marquee-sep">◆</span>
+                    <span class="marquee-item">Logo Design</span>
+                    <span class="marquee-sep">◆</span>
+                    <span class="marquee-item">Identité Visuelle</span>
+                    <span class="marquee-sep">◆</span>
+                    <span class="marquee-item">Charte Graphique</span>
+                    <span class="marquee-sep">◆</span>
+                    <span class="marquee-item">UX/UI Design</span>
+                    <span class="marquee-sep">◆</span>
+                    <span class="marquee-item">Motion Design</span>
+                    <span class="marquee-sep">◆</span>
+                    <span class="marquee-item">Illustration</span>
+                    <span class="marquee-sep">◆</span>
+                    <span class="marquee-item">Typographie</span>
+                    <span class="marquee-sep">◆</span>
+                    <span class="marquee-item">Print Design</span>
+                    <span class="marquee-sep">◆</span>
+                    <span class="marquee-item">Direction Artistique</span>
+                    <span class="marquee-sep">◆</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Design Content - IMMERSIVE EXPERIENCE -->
+    <section class="design-immersive" id="design-content">
+
+        <!-- Animated Background -->
+            <div class="design-bg">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+
+        <!-- Hero Statement -->
+        <div class="design-hero-block">
+            <div class="container">
+                <div class="split-statement">
+                    <div class="statement-left">
+                        <span class="eyebrow">Notre Approche</span>
+                        <h2 class="mega-title">
+                            On ne<br>
+                            <em>décore</em><br>
+                            pas.
+                        </h2>
+                    </div>
+                    <div class="statement-right">
+                        <h2 class="mega-title accent">
+                            On crée<br>
+                            des<br>
+                            <span class="gradient-text">émotions.</span>
+                        </h2>
+                        <p class="statement-desc">
+                            Chaque pixel raconte une histoire. Chaque couleur évoque un sentiment. 
+                            Nous transformons les marques en expériences inoubliables.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            </div>
+            
+        <!-- Capabilities Showcase -->
+        <div class="capabilities-showcase">
+            <div class="container">
+                
+                <!-- Masonry Grid -->
+                <div class="masonry-grid">
+                    
+                    <!-- Card 1: Branding - LARGE -->
+                    <div class="capability-card card-xl" data-service="branding">
+                        <div class="card-glow"></div>
+                        <div class="card-content">
+                            <div class="card-header">
+                                <span class="card-number">01</span>
+                                <h3>Identité de Marque</h3>
+                            </div>
+                            <p>Logos iconiques, chartes graphiques complètes, systèmes visuels cohérents. L'ADN visuel qui vous rend unique.</p>
+                            <div class="card-tags">
+                                <span>Logo</span>
+                                <span>Charte</span>
+                                <span>Guidelines</span>
+            </div>
+        </div>
+                        <div class="card-visual">
+                            <div class="logo-animation">
+                                <span class="anim-letter">T</span>
+                                <span class="anim-letter accent">F</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: UX/UI -->
+                    <div class="capability-card card-md" data-service="ux">
+                        <div class="card-glow"></div>
+                        <div class="card-content">
+                            <div class="card-header">
+                                <span class="card-number">02</span>
+                                <h3>UX/UI Design</h3>
+                            </div>
+                            <p>Interfaces intuitives qui convertissent.</p>
+                            <div class="card-tags">
+                                <span>Web</span>
+                                <span>Mobile</span>
+                                <span>App</span>
+                    </div>
+                </div>
+                        <div class="card-visual">
+                            <div class="ui-mockup">
+                                <div class="mockup-header"></div>
+                                <div class="mockup-nav"></div>
+                                <div class="mockup-content">
+                                    <div class="mockup-block"></div>
+                                    <div class="mockup-block small"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Motion -->
+                    <div class="capability-card card-md" data-service="motion">
+                        <div class="card-glow"></div>
+                        <div class="card-content">
+                            <div class="card-header">
+                                <span class="card-number">03</span>
+                                <h3>Motion Design</h3>
+                            </div>
+                            <p>Animations qui captent l'attention.</p>
+                            <div class="card-tags">
+                                <span>Animation</span>
+                                <span>Video</span>
+                    </div>
+                </div>
+                        <div class="card-visual">
+                            <div class="motion-visual">
+                                <div class="wave-line"></div>
+                                <div class="wave-line delay-1"></div>
+                                <div class="wave-line delay-2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Print -->
+                    <div class="capability-card card-full" data-service="print">
+                        <div class="card-glow"></div>
+                        <div class="card-content">
+                            <div class="card-header">
+                                <span class="card-number">04</span>
+                                <h3>Print & Supports</h3>
+                    </div>
+                            <p>Le tangible compte. Des supports physiques qui prolongent votre présence digitale.</p>
+                            <div class="card-tags">
+                                <span>Cartes de visite</span>
+                                <span>Brochures</span>
+                                <span>Affiches</span>
+                                <span>Packaging</span>
+                                <span>Signalétique</span>
+                </div>
+            </div>
+        </div>
+
+                </div>
+
+                <!-- Philosophy Strip -->
+                <div class="philosophy-strip">
+                    <div class="philosophy-item" data-reveal>
+                        <span class="crossed">Générique</span>
+                        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                        <span class="bold">Distinctif</span>
+                    </div>
+                    <div class="philosophy-divider"></div>
+                    <div class="philosophy-item" data-reveal>
+                        <span class="crossed">Prudent</span>
+                        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                        <span class="bold">Audacieux</span>
+                    </div>
+                    <div class="philosophy-divider"></div>
+                    <div class="philosophy-item" data-reveal>
+                        <span class="crossed">Oubliable</span>
+                        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                        <span class="bold">Mémorable</span>
+                </div>
+                </div>
+
+                <!-- CTA Block -->
+                <div class="design-cta-block">
+                    <div class="cta-content">
+                        <h3>Prêt à transformer votre image ?</h3>
+                        <p>Découvrez notre portfolio et laissez-vous inspirer.</p>
+            </div>
+                    <a href="contact.html" class="cta-button-premium">
+                        <span>Voir nos réalisations</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                </a>
+            </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Footer Premium -->
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-cta">
+                    <h3>Prêt à passer au niveau supérieur ?</h3>
+                    <a href="contact.html" class="big-contact-btn">Parlons de votre projet</a>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                <div class="copyright">© 2025 TrueFalse Global.</div>
+                <div class="legal">
+                    <a href="#">Legal</a>
+                    <a href="#">Privacy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js?v=20251226-FIX-GATEWAY"></script>
+</body>
+</html>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — TrueFalse</title>
+    <meta name="description" content="Contactez TrueFalse pour discuter de votre projet digital.">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='0' fill='%23050505'/%3E%3Ctext x='50' y='65' font-family='Arial' font-size='40' font-weight='bold' text-anchor='middle' fill='%23fff'%3ETF%3C/text%3E%3C/svg%3E">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css?v=20251226-CONTACT-1">
+    <style>
+        /* Contact Page Specific Styles */
+        .contact-page {
+            min-height: 100vh;
+        }
+        
+        .contact-hero {
+            padding-top: calc(var(--nav-height) + 4rem);
+            padding-bottom: 4rem;
+            text-align: center;
+        }
+        
+        .contact-label {
+            display: inline-block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+        
+        .contact-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-family: var(--font-display);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-title em {
+            font-style: italic;
+            color: var(--text-muted);
+        }
+        
+        .contact-intro {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        
+        /* Contact Grid */
+        .contact-section {
+            padding: 4rem 0 8rem;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+        }
+        
+        /* Left Side - Info */
+        .contact-info h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            font-family: var(--font-display);
+        }
+        
+        .contact-info > p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 3rem;
+        }
+        
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            color: var(--text-muted);
+        }
+        
+        .info-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .info-text {
+            flex: 1;
+        }
+        
+        .info-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+        
+        .info-value {
+            font-size: 1rem;
+        }
+        
+        .expertise-section {
+            margin-top: 3rem;
+        }
+        
+        .expertise-section h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+        
+        .expertise-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .expertise-tag {
+            font-size: 0.8rem;
+            padding: 0.5rem 1rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50px;
+            color: var(--text-muted);
+        }
+        
+        /* Right Side - Form */
+        .contact-form-wrapper {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 3rem;
+        }
+        
+        .form-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-display);
+        }
+        
+        .form-subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+        
+        .form-group label {
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 1rem;
+            font-size: 1rem;
+            color: #fff;
+            font-family: var(--font-body);
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: rgba(255,255,255,0.3);
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+        
+        .form-group select {
+            cursor: pointer;
+        }
+        
+        .form-group select option {
+            background: var(--bg-deep);
+            color: #fff;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        .form-submit {
+            margin-top: 2rem;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 1.25rem 2rem;
+            background: #fff;
+            color: #000;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: var(--font-body);
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+        
+        .form-privacy {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        /* Footer Simple */
+        .contact-footer {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .contact-footer p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        /* Success Message */
+        .success-message {
+            text-align: center;
+            padding: 3rem;
+        }
+        
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #fff;
+            margin: 0 auto 1.5rem;
+            animation: scaleIn 0.5s ease;
+        }
+        
+        @keyframes scaleIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .success-message h3 {
+            font-size: 1.75rem;
+            font-family: var(--font-display);
+            margin-bottom: 0.5rem;
+        }
+        
+        .success-message p {
+            color: var(--text-muted);
+        }
+        
+        /* Active Nav Button */
+        .cta-button.active-nav {
+            background: #fff !important;
+            color: #000 !important;
+            border: none !important;
+        }
+        
+        /* Menu Toggle Button */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1001;
+        }
+        
+        .menu-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            
+            .contact-form-wrapper {
+                padding: 2rem;
+            }
+            
+            .contact-title {
+                font-size: 2.5rem;
+            }
+            
+            /* Mobile Menu */
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .nav-center {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: var(--bg-deep);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+                z-index: 999;
+            }
+            
+            .nav-center.open {
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-center a {
+                font-size: 1.5rem;
+            }
+            
+            .nav-right {
+                display: none;
+            }
+            
+            .nav-center.open + .nav-right {
+                display: block;
+                position: fixed;
+                bottom: 3rem;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 1000;
+            }
+        }
+    </style>
+</head>
+<body class="contact-page">
+    
+    <!-- Custom Cursor (PC only) -->
+    <div class="custom-cursor" id="cursor"></div>
+    
+    <div class="noise-overlay"></div>
+    
+    <!-- Navigation -->
+    <nav class="nav-premium">
+        <div class="nav-brand">
+            <a href="index.html" class="brand-link" title="Accueil">
+                <span class="brand-name">TrueFalse</span>
+            </a>
+        </div>
+        <div class="nav-center" id="nav-menu">
+            <a href="index.html#manifesto">Manifeste</a>
+            <a href="index.html#solutions">Solutions</a>
+            <a href="index.html#products">Produits</a>
+            <a href="index.html#design">Design</a>
+        </div>
+        <div class="nav-right">
+            <a href="contact.html" class="cta-button active-nav">
+                <span>Contact</span>
+            </a>
+        </div>
+        <!-- Mobile Menu Toggle -->
+        <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Hero -->
+    <section class="contact-hero">
+        <div class="container">
+            <span class="contact-label">05 — Contact</span>
+            <h1 class="contact-title">
+                Parlons de<br>votre <em>projet</em>
+            </h1>
+            <p class="contact-intro">
+                Que ce soit pour un développement urgent, un projet long terme, 
+                ou simplement pour échanger sur une idée — nous sommes là.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                
+                <!-- Left - Info -->
+                <div class="contact-info">
+                    <h3>Commençons une conversation</h3>
+                    <p>
+                        Chaque grand projet commence par un simple échange. 
+                        Décrivez-nous votre vision, vos défis, vos ambitions. 
+                        Nous vous répondons sous 24h.
+                    </p>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+                            </svg>
+                        </div>
+                        <div class="info-text">
+                            <span class="info-label">Formulaire</span>
+                            <span class="info-value">Écrivez-nous directement ici</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <div class="info-text">
+                            <span class="info-label">Délai de réponse</span>
+                            <span class="info-value">Sous 24 heures</span>
+                        </div>
+                    </div>
+                    
+                    <div class="expertise-section">
+                        <h4>Nos Expertises</h4>
+                        <div class="expertise-tags">
+                            <span class="expertise-tag">Développement Sur Mesure</span>
+                            <span class="expertise-tag">Web Design</span>
+                            <span class="expertise-tag">Identité de Marque</span>
+                            <span class="expertise-tag">Conseil & Stratégie</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right - Form -->
+                <div class="contact-form-wrapper">
+                    <h3 class="form-title">Décrivez votre projet</h3>
+                    <p class="form-subtitle">Les champs marqués * sont obligatoires</p>
+                    
+                    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                        <!-- Web3Forms Configuration -->
+                        <input type="hidden" name="access_key" value="0013d5d1-8ec1-44b4-8cd9-86cf454bed0b">
+                        <input type="hidden" name="subject" value="Contact via site internet">
+                        <input type="hidden" name="from_name" value="TrueFalse Website">
+                        <input type="hidden" name="redirect" value="https://truefalse.fr/index.html">
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name">Nom complet *</label>
+                                <input type="text" id="name" name="name" required placeholder="Votre nom">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required placeholder="votre@email.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="company">Entreprise</label>
+                                <input type="text" id="company" name="company" placeholder="Nom de votre entreprise">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="project-type">Type de projet *</label>
+                                <select id="project-type" name="Type de Projet" required>
+                                    <option value="">Sélectionnez une option</option>
+                                    <option value="Développement sur mesure">Développement sur mesure</option>
+                                    <option value="Web Design">Web Design</option>
+                                    <option value="Identité de marque">Identité de marque</option>
+                                    <option value="Conseil & Stratégie">Conseil & Stratégie</option>
+                                    <option value="Projet urgent">Projet urgent</option>
+                                    <option value="Autre">Autre</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="timeline">Délai souhaité</label>
+                                <select id="timeline" name="Délai">
+                                    <option value="">Sélectionnez un délai</option>
+                                    <option value="Urgent (moins de 1 mois)">Urgent (< 1 mois)</option>
+                                    <option value="1 à 3 mois">1 à 3 mois</option>
+                                    <option value="3 à 6 mois">3 à 6 mois</option>
+                                    <option value="Plus de 6 mois">Plus de 6 mois</option>
+                                    <option value="Flexible">Flexible</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="message">Décrivez votre projet *</label>
+                                <textarea id="message" name="Message" required placeholder="Parlez-nous de votre projet, vos objectifs, vos défis..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-submit">
+                            <button type="submit" class="submit-btn" id="submit-btn">
+                                <span class="btn-text">Envoyer le message</span>
+                                <span class="btn-loading" style="display: none;">Envoi en cours...</span>
+                            </button>
+                        </div>
+                        
+                        <p class="form-privacy">
+                            En soumettant ce formulaire, vous acceptez que nous traitions 
+                            vos données pour vous recontacter.
+                        </p>
+                    </form>
+                    
+                    <!-- Success Message -->
+                    <div id="success-message" class="success-message" style="display: none;">
+                        <div class="success-icon">✓</div>
+                        <h3>Message envoyé !</h3>
+                        <p>Nous avons bien reçu votre demande et vous répondrons sous 24h.</p>
+                        <button onclick="resetForm()" class="submit-btn" style="margin-top: 1.5rem;">Envoyer un autre message</button>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="contact-footer">
+        <div class="container">
+            <p>© 2025 TrueFalse Global. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="script.js?v=20251226-CONTACT-2"></script>
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        
+        if (menuToggle && navMenu) {
+            menuToggle.addEventListener('click', () => {
+                menuToggle.classList.toggle('active');
+                navMenu.classList.toggle('open');
+                document.body.style.overflow = navMenu.classList.contains('open') ? 'hidden' : '';
+            });
+            
+            // Close menu when clicking a link
+            navMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menuToggle.classList.remove('active');
+                    navMenu.classList.remove('open');
+                    document.body.style.overflow = '';
+                });
+            });
+        }
+        
+        // Check for success parameter in URL
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('success') === 'true') {
+            document.getElementById('contact-form').style.display = 'none';
+            document.getElementById('success-message').style.display = 'block';
+            // Clean URL
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+        
+        // Reset form function
+        function resetForm() {
+            document.getElementById('contact-form').style.display = 'block';
+            document.getElementById('success-message').style.display = 'none';
+            document.getElementById('contact-form').reset();
+        }
+        
+        // Form submission with loading state
+        const form = document.getElementById('contact-form');
+        const submitBtn = document.getElementById('submit-btn');
+        
+        if (form && submitBtn) {
+            form.addEventListener('submit', function() {
+                const btnText = submitBtn.querySelector('.btn-text');
+                const btnLoading = submitBtn.querySelector('.btn-loading');
+                
+                if (btnText && btnLoading) {
+                    btnText.style.display = 'none';
+                    btnLoading.style.display = 'inline';
+                }
+                submitBtn.disabled = true;
+            });
+        }
+    </script>
+</body>
+</html>
